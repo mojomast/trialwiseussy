@@ -1,0 +1,38 @@
+{
+  "name": "trialwise",
+  "displayName": "Trialwise",
+  "description": "N-of-1 crossover personal routine experiment planner for safe reversible routines",
+  "version": "0.1.0",
+  "publisher": "mojomast",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onCommand:trialwise.createSamplePlan",
+    "onCommand:trialwise.openDashboard",
+    "onCommand:trialwise.recordCheckIn",
+    "onCommand:trialwise.analyzeCurrentExperiment"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "trialwise.createSamplePlan", "title": "Trialwise: Create Sample Plan" },
+      { "command": "trialwise.openDashboard", "title": "Trialwise: Open Dashboard" },
+      { "command": "trialwise.recordCheckIn", "title": "Trialwise: Record Check-In" },
+      { "command": "trialwise.analyzeCurrentExperiment", "title": "Trialwise: Analyze Current Experiment" }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "test": "npm run compile && mocha --ui tdd \"out/test/suite/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "@types/mocha": "^10.0.0",
+    "mocha": "^10.0.0",
+    "@vscode/test-electron": "^2.3.0",
+    "typescript": "^5.3.0"
+  }
+}
